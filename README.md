@@ -16,7 +16,7 @@ Hunspell с аффиксами (около 3,5 МБ на вариант), нуж
 python3 -I tools/build_hunspell.py
 ```
 
-Все форматы через [spell-tools](../spell-tools), из развёрнутых словоформ:
+Все форматы через [spell-tools](https://github.com/Etersoft/spell-tools) (каталог рядом с этим), из развёрнутых словоформ:
 
 ```bash
 python3 -I tools/expand.py -o build/forms/ru.tsv data/stems/*.tsv
