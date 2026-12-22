@@ -23,12 +23,16 @@ sci = "научная лексика"
 aff = "hunspell.aff"
 compress = true
 
+# not "ru": ru.dat would clash with the existing Aspell dictionaries
+[aspell]
+lang = "ru-modern"
+
 [[variant]]
 id = "default"
 description = "Допустимы и «ё», и «е»"
 exclude = ["rare", "unsure", "var"]
 transform = ["yo-optional"]
-targets = ["hunspell", "aspell", "oxt", "xpi", "vim", "wordlist"]
+targets = ["hunspell", "aspell", "oxt", "xpi", "bdic", "vim", "wordlist", "cspell"]
 
 [[variant]]
 id = "yo"
