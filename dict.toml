@@ -1,0 +1,44 @@
+schema = 1
+
+[dictionary]
+id = "ru_RU"
+lang = "ru"
+name = "Russian"
+description = "Russian spelling dictionary based on the work of Alexander I. Lebedev, with modern vocabulary"
+version = "0.1.0"
+date = "2026-12-22"
+license = "BSD-3-Clause"
+license_files = ["LICENSE"]
+authors = ["Alexander I. Lebedev", "Vitaly Lipatov"]
+
+# the forms are generated: python3 -I tools/expand.py -o build/forms/ru.tsv data/stems/*.tsv
+[input]
+files = ["build/forms/*.tsv"]
+
+[tags]
+comp = "компьютерная лексика"
+sci = "научная лексика"
+
+[hunspell]
+aff = "hunspell.aff"
+compress = true
+
+[[variant]]
+id = "default"
+description = "Допустимы и «ё», и «е»"
+exclude = ["rare", "unsure", "var"]
+transform = ["yo-optional"]
+targets = ["hunspell", "aspell", "oxt", "xpi", "vim", "wordlist"]
+
+[[variant]]
+id = "yo"
+description = "«ё» обязательна"
+exclude = ["rare", "unsure", "var"]
+targets = ["hunspell", "wordlist"]
+
+[[variant]]
+id = "ye"
+description = "Только «е»"
+exclude = ["rare", "unsure", "var"]
+transform = ["yo-to-e"]
+targets = ["hunspell", "wordlist"]
